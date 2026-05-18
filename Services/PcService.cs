@@ -1,6 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using System.Runtime.InteropServices;
 using Task7.Context;
 using Task7.DTOs;
+using Task7.Entities;
 
 namespace Task7.Services
 {
@@ -13,14 +15,43 @@ namespace Task7.Services
         }
 
 
-        public Task<PcResponseDTO> CreateAsync(PcCreateDTO dto)
+        public async Task<PcResponseDTO> CreateAsync(PcCreateDTO dto)
         {
-            throw new NotImplementedException();
+            var pc = new Pc
+            {
+                Name = dto.Name,
+                Weight = dto.Weight,
+                Warranty = dto.Warranty,
+                CreatedAt = dto.CreatedAt,
+                Stock = dto.Stock
+            };
+
+            _context.Add(pc);
+            await _context.SaveChangesAsync();
+
+            return new PcResponseDTO
+            {
+                Id = pc.Id,
+                Name = pc.Name,
+                Weight = pc.Weight,
+                Warranty = pc.Warranty,
+                CreatedAt = pc.CreatedAt,
+                Stock = pc.Stock
+            };
+
         }
 
-        public Task<bool> DeleteAsync(int id)
+        public async Task<bool> DeleteAsync(int id)
         {
-            throw new NotImplementedException();
+            var pc = await _context.Pcs.FindAsync(id);
+
+            if (pc == null)
+                return false;
+
+            _context.Remove(pc);
+            await _context.SaveChangesAsync();
+
+            return true;
         }
 
         public async Task<IEnumerable<PcResponseDTO>> GetAllAsync()
@@ -50,9 +81,20 @@ namespace Task7.Services
                 }).ToListAsync();
         }
 
-        public Task<bool> UpdateAsync(int id, PcCreateDTO dto)
+        public async Task<bool> UpdateAsync(int id, PcCreateDTO dto)
         {
-            throw new NotImplementedException();
+            var pc = await _context.Pcs.FindAsync(id);
+            if (pc == null)
+                return false;
+
+            pc.Name = dto.Name;
+            pc.Weight = dto.Weight;
+            pc.Warranty = dto.Warranty;
+            pc.CreatedAt = dto.CreatedAt;
+            pc.Stock = dto.Stock;
+
+            await _context.SaveChangesAsync();
+            return true;
         }
     }
 }

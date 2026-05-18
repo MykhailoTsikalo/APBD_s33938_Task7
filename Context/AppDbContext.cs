@@ -46,9 +46,9 @@ namespace Task7.Context
             );
 
             modelBuilder.Entity<Component>().HasData(
-                new Component { Code = "CPU-INT127", Name = "Intel Core i7-12700K", Description = "12th Gen Processor", ComponentTypesId = 1, ComponentManufacturersId = 1 },
-                new Component { Code = "GPU-NVD407", Name = "NVIDIA RTX 4070 Ti", Description = "12GB VRAM Desktop GPU", ComponentTypesId = 2, ComponentManufacturersId = 2 },
-                new Component { Code = "RAM-CRU032", Name = "Crucial DDR5 32GB Kit", Description = "5600MHz Desktop Memory", ComponentTypesId = 3, ComponentManufacturersId = 3 }
+                new Component { Code = "CPU-INT127", Name = "Intel Core i7-12700K", Description = "12th Gen Processor", ComponentTypeId = 1, ComponentManufacturersId = 1 },
+                new Component { Code = "GPU-NVD407", Name = "NVIDIA RTX 4070 Ti", Description = "12GB VRAM Desktop GPU", ComponentTypeId = 2, ComponentManufacturersId = 2 },
+                new Component { Code = "RAM-CRU032", Name = "Crucial DDR5 32GB Kit", Description = "5600MHz Desktop Memory", ComponentTypeId = 3, ComponentManufacturersId = 3 }
             );
 
             modelBuilder.Entity<Pc>().HasData(
